@@ -1,12 +1,55 @@
-# App Store ASO
+# App Store ASO for Google Play and Apple App Store Connect
 
-A Codex skill and offline Node.js CLI for **Google Play Console and Apple App Store Connect**. Audit listings, app quality, releases, reviews, purchases, subscriptions and payouts. The guides and CLI reports are in Korean. Ask Codex in your preferred language.
+[View on skills.sh](https://www.skills.sh/devslab-kr/app-store-aso/app-store-aso) · [npm package](https://www.npmjs.com/package/@devslab/app-store-aso) · [Skill instructions](skills/app-store-aso/SKILL.md) · [77 checks](skills/app-store-aso/references/checklist.json) · [한국어 사용법](#설치)
+
+Review your store listing, investigate a drop in installs, or check a release before expanding its rollout. **App Store ASO** combines a Codex skill with an offline Node.js CLI. It separates confirmed problems from missing evidence across Google Play and Apple App Store Connect.
+
+## Quick start
+
+Choose one installation method. For a single Codex project, run the [Vercel Skills CLI](https://skills.sh/docs/cli) from its root.
+
+```sh
+npx skills add devslab-kr/app-store-aso --skill app-store-aso --agent codex --copy
+```
+
+To install for all your Codex projects with Node.js 20 or later, use npm.
+
+```sh
+npx --yes @devslab/app-store-aso@latest install
+```
+
+Open a new Codex session in your app repository. Try one of these prompts.
+
+```text
+$app-store-aso Audit both stores in read-only mode. Prioritize release blockers and missing localized screenshots. Flag any evidence you could not access.
+```
+
+```text
+$app-store-aso Compare conversion, crash trends and subscription issues before and after our latest release. Show the sample size and the next check for each finding.
+```
+
+| Goal | What the skill checks |
+| --- | --- |
+| Get discovered | Search intent, localized metadata, screenshots by device, custom pages and experiments |
+| Prepare a release | Review requirements, policy notices, rollout settings and live availability |
+| Investigate regressions | Crashes, Android ANRs, ratings, support themes, acquisition and retention |
+| Check payments | Purchase and restore flows, subscription changes, refunds and payout discrepancies |
+
+The checklist has 61 shared checks, 9 specific to Google and 7 specific to Apple. A missing report stays unverified. For example, a sandbox purchase without an entitlement is a gap, while a store with no accessible reports is unknown.
+
+The guides and CLI reports are in Korean. Ask Codex in your preferred language. The CLI checks a local JSON file and never connects to your store accounts. For live checks, the agent needs authorized access or redacted reports. Do not include customer records or credentials.
 
 앱의 등록정보를 개선하고 출시와 운영에서 놓친 일을 찾습니다. **확인된 문제와 확인할 수 없는 항목을 구분**합니다. Google Play 70개, Apple 68개 항목을 다루며 공통 61개를 포함해 총 77개 기준이 있습니다.
 
 ## 설치
 
-Node.js 20 이상과 npm을 사용합니다. [npm 패키지](https://www.npmjs.com/package/@devslab/app-store-aso)에서 설치하려면 아래 명령을 실행하세요.
+한 프로젝트에서만 사용할 때는 [skills.sh의 App Store ASO](https://www.skills.sh/devslab-kr/app-store-aso/app-store-aso)를 해당 프로젝트 루트에서 Vercel Skills CLI로 설치합니다. 아래 방법 중 하나를 선택하세요.
+
+```sh
+npx skills add devslab-kr/app-store-aso --skill app-store-aso --agent codex --copy
+```
+
+모든 Codex 프로젝트에서 사용할 때는 Node.js 20 이상과 npm을 사용합니다. [npm 패키지](https://www.npmjs.com/package/@devslab/app-store-aso)에서 설치하려면 아래 명령을 실행하세요.
 
 ```sh
 npx --yes @devslab/app-store-aso@latest install
