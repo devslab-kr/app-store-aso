@@ -1,0 +1,10 @@
+node_modules/
+*.tgz
+.env*
+*.local.json
+.npmrc
+.DS_Store
+coverage/
+audit.json
+report.json
+*.log

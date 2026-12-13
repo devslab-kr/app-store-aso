@@ -1,0 +1,4 @@
+interface:
+  display_name: "App Store ASO"
+  short_description: "Google Play와 Apple App Store 등록정보, 심사, 품질, 결제와 정산 점검"
+  default_prompt: "$app-store-aso 현재 앱의 두 스토어 운영 상태와 누락 항목을 읽기 전용으로 점검해줘."
