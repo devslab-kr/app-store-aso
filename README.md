@@ -35,7 +35,7 @@ $app-store-aso Compare conversion, crash trends and subscription issues before a
 | Investigate regressions | Crashes, Android ANRs, ratings, support themes, acquisition and retention |
 | Check payments | Purchase and restore flows, subscription changes, refunds and payout discrepancies |
 
-The checklist has 61 shared checks, 9 specific to Google and 7 specific to Apple. A missing report stays unverified. For example, a sandbox purchase without an entitlement is a gap, while a store with no accessible reports is unknown.
+The checklist has 61 shared checks, 9 specific to Google and 7 specific to Apple. [Run the offline example](examples/README.md) to see why a blank description is flagged as a gap while one you haven't checked stays unknown. No store account is needed.
 
 The guides and CLI reports are in Korean. Ask Codex in your preferred language. The CLI checks a local JSON file and never connects to your store accounts. For live checks, the agent needs authorized access or redacted reports. Do not include customer records or credentials.
 
@@ -107,6 +107,14 @@ $app-store-aso 유료 상품과 구독, 무료 체험, 구매 복원, 해지·�
 ## 오프라인 점검
 
 CLI는 콘솔에 접속하지 않고 파일의 누락, 문구 길이, 체크리스트 판정과 근거 유무를 검사합니다. 자산 품질, 제출 가능 여부, 증빙의 진위는 해당 콘솔과 실제 화면에서 확인하세요.
+
+먼저 [예시 파일과 결과](examples/README.md)로 필수 설명이 비어 있을 때와 아직 확인하지 못했을 때의 차이를 살펴볼 수 있습니다. 저장소 루트에서 다음 명령을 실행하세요.
+
+```sh
+node bin/app-store-aso.mjs audit examples/sample.json --json
+```
+
+직접 점검할 앱의 자료를 입력하려면 아래 명령으로 빈 양식을 만드세요.
 
 ```sh
 npx --yes @devslab/app-store-aso@latest template both > audit.local.json

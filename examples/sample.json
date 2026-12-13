@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "stores": {
+    "google": {
+      "appId": "org.example.notes",
+      "observedOn": "2026-12-01",
+      "locales": [
+        {
+          "locale": "en-US",
+          "name": "Field Notes",
+          "shortDescription": "Collect and organize notes on the go.",
+          "description": ""
+        }
+      ],
+      "checks": {
+        "listing.metadata": {
+          "status": "gap",
+          "evidence": "Sample listing has an empty description."
+        },
+        "billing.restore": {
+          "status": "pass",
+          "evidence": ""
+        }
+      }
+    },
+    "apple": {
+      "appId": "org.example.notes.ios",
+      "observedOn": "2026-12-01",
+      "locales": [
+        {
+          "locale": "en-US",
+          "name": "Field Notes",
+          "subtitle": "Capture a thought",
+          "keywords": "notebook,writing,planner",
+          "description": null,
+          "promotionalText": ""
+        }
+      ],
+      "checks": {
+        "billing.restore": {
+          "status": "pass",
+          "evidence": "Sandbox restore verified in this fictional example."
+        }
+      }
+    }
+  }
+}
