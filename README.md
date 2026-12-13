@@ -6,7 +6,13 @@ A Codex skill and offline Node.js CLI for **Google Play Console and Apple App St
 
 ## 설치
 
-Node.js 20 이상과 npm을 사용합니다. 공식 패키지 이름은 `@devslab/app-store-aso`입니다. 아래 명령은 GitHub 릴리스에서 설치합니다.
+Node.js 20 이상과 npm을 사용합니다. [npm 패키지](https://www.npmjs.com/package/@devslab/app-store-aso)에서 설치하려면 아래 명령을 실행하세요.
+
+```sh
+npx --yes @devslab/app-store-aso@latest install
+```
+
+GitHub에 보관된 v0.1.1 설치 파일로 버전을 고정할 수도 있습니다.
 
 ```sh
 npx --yes https://github.com/devslab-kr/app-store-aso/releases/download/v0.1.1/devslab-app-store-aso-0.1.1.tgz install
@@ -57,16 +63,16 @@ $app-store-aso 유료 상품과 구독, 무료 체험, 구매 복원, 해지·�
 
 ## 오프라인 점검
 
-저장소 루트에서 아래 예시를 실행합니다. CLI는 콘솔에 접속하지 않고 파일의 누락, 문구 길이, 체크리스트 판정과 근거 유무를 검사합니다. 자산 품질, 제출 가능 여부, 증빙의 진위는 해당 콘솔과 실제 화면에서 확인하세요.
+CLI는 콘솔에 접속하지 않고 파일의 누락, 문구 길이, 체크리스트 판정과 근거 유무를 검사합니다. 자산 품질, 제출 가능 여부, 증빙의 진위는 해당 콘솔과 실제 화면에서 확인하세요.
 
 ```sh
-node bin/app-store-aso.mjs template both > audit.local.json
+npx --yes @devslab/app-store-aso@latest template both > audit.local.json
 # 위 파일을 UTF-8로 편집한 뒤 실행
-node bin/app-store-aso.mjs audit audit.local.json
-node bin/app-store-aso.mjs audit audit.local.json --json --strict
+npx --yes @devslab/app-store-aso@latest audit audit.local.json
+npx --yes @devslab/app-store-aso@latest audit audit.local.json --json --strict
 ```
 
-PowerShell 5.1에서는 첫 줄의 리디렉션 대신 `node bin/app-store-aso.mjs template both | Set-Content -Encoding UTF8 audit.local.json`을 사용합니다. 한 플랫폼만 점검하면 `both`를 `google` 또는 `apple`로 바꿉니다.
+PowerShell 5.1에서는 첫 줄의 리디렉션 대신 `npx --yes @devslab/app-store-aso@latest template both | Set-Content -Encoding UTF8 audit.local.json`을 사용합니다. 한 플랫폼만 점검하면 `both`를 `google` 또는 `apple`로 바꿉니다. 이미 복제한 저장소에서 오프라인으로 실행하려면 `npx --yes @devslab/app-store-aso@latest` 대신 `node bin/app-store-aso.mjs`를 사용하세요.
 
 - `appId`에 대상 식별자, `observedOn`에 확인일을 `YYYY-MM-DD`로 기록합니다. `locales`의 예시 객체를 언어별로 복사하고 `locale`에 `ko-KR` 같은 언어 코드를 넣습니다. `null`은 미확인, 빈 문자열은 직접 확인한 빈 필드입니다.
 - Google 이름·짧은 설명·자세한 설명은 30·80·4,000자, Apple 이름·부제·설명·프로모션 문구는 최대 30·30·4,000·170자로 사전 점검합니다. Apple 검색어는 쉼표를 포함해 UTF-8 100바이트를 사용합니다. 콘솔이 표시하는 최종 길이와 언어별 요건도 확인하세요.
