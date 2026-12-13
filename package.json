@@ -1,7 +1,7 @@
 {
   "name": "@devslab/app-store-aso",
-  "version": "0.1.1",
-  "description": "Cross-store Codex skill and offline checklist for Google Play and Apple App Store optimization, release readiness, monitoring and billing.",
+  "version": "0.2.0",
+  "description": "Agent Skill for Claude Code, Codex and Gemini CLI with 77 checks and an offline CLI for Google Play and App Store optimization, releases, monitoring and billing.",
   "type": "module",
   "bin": {
     "app-store-aso": "bin/app-store-aso.mjs"
@@ -27,7 +27,11 @@
     "google-play",
     "app-store-connect",
     "subscriptions",
-    "store-listing"
+    "store-listing",
+    "claude-code",
+    "claude-skills",
+    "gemini-cli",
+    "app-store-optimization"
   ],
   "license": "MIT",
   "author": "devslab-kr",

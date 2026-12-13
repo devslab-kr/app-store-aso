@@ -17,3 +17,5 @@ jobs:
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm test
       - run: npm pack --dry-run
+      - run: python scripts/export_skill.py .
+      - run: python -m zipfile -t app-store-aso.zip

@@ -1,31 +1,38 @@
 # App Store ASO for Google Play and Apple App Store Connect
 
-[View on skills.sh](https://www.skills.sh/devslab-kr/app-store-aso/app-store-aso) · [npm package](https://www.npmjs.com/package/@devslab/app-store-aso) · [Skill instructions](skills/app-store-aso/SKILL.md) · [77 checks](skills/app-store-aso/references/checklist.json) · [한국어 사용법](#설치)
+[View on skills.sh](https://www.skills.sh/devslab-kr/app-store-aso/app-store-aso) · [npm package](https://www.npmjs.com/package/@devslab/app-store-aso) · [Skill instructions](https://github.com/devslab-kr/app-store-aso/blob/main/skills/app-store-aso/SKILL.md) · [77 checks](skills/app-store-aso/references/checklist.json) · [한국어 사용법](#설치)
 
-Review your store listing, investigate a drop in installs, or check a release before expanding its rollout. **App Store ASO** combines a Codex skill with an offline Node.js CLI. It separates confirmed problems from missing evidence across Google Play and Apple App Store Connect.
+Review a release, investigate a drop in installs, or check a subscription issue on Google Play and Apple App Store Connect. **App Store ASO** is one [Agent Skill](https://agentskills.io/specification) for Claude Code, Codex, Gemini CLI and compatible clients. It separates confirmed problems from missing evidence. An optional Node.js CLI checks local data offline.
 
 ## Quick start
 
-Choose one installation method. For a single Codex project, run the [Vercel Skills CLI](https://skills.sh/docs/cli) from its root.
+Choose one way to use the same 77 checks.
+
+| Environment | How to start |
+| --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | Install with `--agent claude-code`. Type `/app-store-aso` followed by the request. |
+| [Codex](https://developers.openai.com/codex/skills/) | Install with `--agent codex`. Type `$app-store-aso` followed by the request. |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | Install with `--agent gemini-cli`. Check `gemini skills list` in a version with skill support and ask for App Store ASO. |
+| Other clients that read `.agents/skills` | Install with `--agent universal` or copy the [skill folder](https://github.com/devslab-kr/app-store-aso/tree/main/skills/app-store-aso) into the client's skills directory. |
+| [Claude web](https://support.claude.com/en/articles/12512180-use-skills-in-claude) with custom skills enabled | Upload [app-store-aso.zip](https://github.com/devslab-kr/app-store-aso/releases/latest/download/app-store-aso.zip) in Customize → Skills. |
+| Chat with file attachments | Attach [app-store-aso.md](https://github.com/devslab-kr/app-store-aso/releases/latest/download/app-store-aso.md) with redacted evidence. Ask the assistant to follow the attached guide. This works for a single conversation. |
+
+From the project root, run this with Node.js 20+ and substitute your agent from the table. Omit `--project` for a user install. The default remains Codex.
 
 ```sh
-npx skills add devslab-kr/app-store-aso --skill app-store-aso --agent codex --copy
+npx --yes @devslab/app-store-aso@latest install --agent claude-code --project
 ```
 
-To install for all your Codex projects with Node.js 20 or later, use npm.
+You can also install with the [Vercel Skills CLI](https://skills.sh/docs/cli). Choose the clients in the installer.
 
 ```sh
-npx --yes @devslab/app-store-aso@latest install
+npx skills add devslab-kr/app-store-aso --skill app-store-aso --copy
 ```
 
-Open a new Codex session in your app repository. Try one of these prompts.
+Start a new session and try this request in your preferred language.
 
 ```text
-$app-store-aso Audit both stores in read-only mode. Prioritize release blockers and missing localized screenshots. Flag any evidence you could not access.
-```
-
-```text
-$app-store-aso Compare conversion, crash trends and subscription issues before and after our latest release. Show the sample size and the next check for each finding.
+Use App Store ASO to audit both stores in read-only mode. Prioritize release blockers and missing localized screenshots. Flag any evidence you could not access.
 ```
 
 | Goal | What the skill checks |
@@ -37,59 +44,61 @@ $app-store-aso Compare conversion, crash trends and subscription issues before a
 
 The checklist has 61 shared checks, 9 specific to Google and 7 specific to Apple. [Run the offline example](examples/README.md) to see why a blank description is flagged as a gap while one you haven't checked stays unknown. No store account is needed.
 
-The guides and CLI reports are in Korean. Ask Codex in your preferred language. The CLI checks a local JSON file and never connects to your store accounts. For live checks, the agent needs authorized access or redacted reports. Do not include customer records or credentials.
+The guides and CLI reports are in Korean. The CLI checks a local JSON file and never connects to your store accounts. For live checks, the agent needs authorized access or redacted reports. Do not include customer records or credentials.
 
 앱의 등록정보를 개선하고 출시와 운영에서 놓친 일을 찾습니다. **확인된 문제와 확인할 수 없는 항목을 구분**합니다. Google Play 70개, Apple 68개 항목을 다루며 공통 61개를 포함해 총 77개 기준이 있습니다.
 
 ## 설치
 
-한 프로젝트에서만 사용할 때는 [skills.sh의 App Store ASO](https://www.skills.sh/devslab-kr/app-store-aso/app-store-aso)를 해당 프로젝트 루트에서 Vercel Skills CLI로 설치합니다. 아래 방법 중 하나를 선택하세요.
+한 가지 방법을 선택하세요. 같은 점검표를 사용하므로 여러 도구에 맞춰 가이드를 따로 관리할 필요가 없습니다.
+
+- **Claude 웹**에서 사용자 지정 스킬을 지원하면 [스킬 ZIP](https://github.com/devslab-kr/app-store-aso/releases/latest/download/app-store-aso.zip)을 내려받아 압축된 상태로 Customize → Skills에서 업로드하고 활성화합니다.
+- **파일을 읽을 수 있는 일반 AI 채팅**에는 [통합 Markdown](https://github.com/devslab-kr/app-store-aso/releases/latest/download/app-store-aso.md)을 첨부하고 “첨부한 App Store ASO 기준으로 제공한 자료를 점검해 줘”라고 요청하세요. 지침과 점검표가 모두 들어 있습니다. 대화에 파일을 첨부해도 자동으로 설치되거나 콘솔에 연결되지는 않습니다.
+- **개발 도구**에서는 Node.js 20 이상으로 대상 프로젝트 루트에서 아래 명령 중 하나를 실행하세요. 사용자 전체에 설치하려면 `--project`를 빼고, 경로만 확인하려면 `--dry-run`을 추가합니다.
 
 ```sh
-npx skills add devslab-kr/app-store-aso --skill app-store-aso --agent codex --copy
+# Claude Code
+npx --yes @devslab/app-store-aso@latest install --agent claude-code --project
+
+# Codex
+npx --yes @devslab/app-store-aso@latest install --agent codex --project
+
+# Gemini CLI
+npx --yes @devslab/app-store-aso@latest install --agent gemini-cli --project
+
+# .agents/skills를 읽는 도구
+npx --yes @devslab/app-store-aso@latest install --agent universal --project
 ```
 
-모든 Codex 프로젝트에서 사용할 때는 Node.js 20 이상과 npm을 사용합니다. [npm 패키지](https://www.npmjs.com/package/@devslab/app-store-aso)에서 설치하려면 아래 명령을 실행하세요.
+| 설치 대상 | 프로젝트 위치 | 사용자 기본 위치 |
+| --- | --- | --- |
+| `claude-code` | `.claude/skills` | `~/.claude/skills` |
+| `codex` (기본값) | `.agents/skills` | `~/.codex/skills` |
+| `gemini-cli` | `.gemini/skills` | `~/.gemini/skills` |
+| `universal` | `.agents/skills` | `~/.agents/skills` |
 
-```sh
-npx --yes @devslab/app-store-aso@latest install
-```
+각 경로 아래에 `app-store-aso`가 생성됩니다. 사용자 설치는 설정된 `CLAUDE_CONFIG_DIR` 또는 `CODEX_HOME`을 해당 도구에서 우선합니다. 설치 내용이 같으면 유지하고 다르면 덮어쓰지 않습니다. 같은 경로를 읽는 도구에는 한 번만 설치하세요. 예를 들어 Codex와 Gemini CLI를 함께 쓰는 프로젝트는 `--agent universal --project` 한 번으로 충분합니다. Gemini CLI가 프로젝트 폴더를 신뢰하지 않으면 스킬을 불러오지 않을 수 있습니다. v0.1.1을 사용 중이라면 기존 Codex 스킬을 다시 설치할 필요가 없습니다.
 
-GitHub에 보관된 v0.1.1 설치 파일로 버전을 고정할 수도 있습니다.
+[GitHub 릴리스](https://github.com/devslab-kr/app-store-aso/releases/latest)에서도 패키지를 받을 수 있습니다. 버전을 고정하려면 `@latest`를 `@0.2.0`으로 바꿉니다. 저장소를 복제한 경우에는 `npx --yes @devslab/app-store-aso@latest` 대신 `node bin/app-store-aso.mjs`를 실행하세요.
 
-```sh
-npx --yes https://github.com/devslab-kr/app-store-aso/releases/download/v0.1.1/devslab-app-store-aso-0.1.1.tgz install
-```
+## 사용 예시
 
-저장소에서 실행할 때는 다음 명령을 사용합니다. 외부 런타임 의존성이 없습니다.
-
-```sh
-git clone https://github.com/devslab-kr/app-store-aso.git
-cd app-store-aso
-node bin/app-store-aso.mjs install --dry-run
-node bin/app-store-aso.mjs install
-```
-
-기본 경로는 `$CODEX_HOME/skills/app-store-aso`이며 환경 변수가 없으면 `~/.codex/skills/app-store-aso`를 사용합니다. 현재 프로젝트에서만 쓰려면 대상 프로젝트 루트에서 설치 명령 끝에 `--project`를 붙이세요. 설치 위치는 `.agents/skills/app-store-aso`입니다. 기존 파일이 다르면 덮어쓰지 않습니다. 변경 내용을 백업하고 기존 폴더를 옮긴 뒤 다시 설치하세요.
-
-## Codex에서 사용
-
-대상 앱 저장소에서 새 세션을 열고 아래 문장 중 하나를 입력합니다. 여러 앱을 함께 개발한다면 앱 이름, 패키지 또는 번들 ID와 대상 국가를 지정하세요.
+새 세션을 열고 아래 문장 중 하나를 입력하세요. Claude Code에서는 앞에 `/app-store-aso`, Codex에서는 `$app-store-aso`를 붙일 수 있습니다. Gemini CLI 등에서는 “App Store ASO 스킬로”라고 요청하세요. 여러 앱을 함께 개발한다면 앱 이름, 패키지 또는 번들 ID와 대상 국가를 지정하세요.
 
 ```text
-$app-store-aso 두 스토어의 전체 운영 상태를 읽기 전용으로 점검해줘. 출시 차단, 결제 문제, 품질 저하부터 정리하고 미확인 항목과 확인 방법을 알려줘.
-```
-
-```text
-$app-store-aso 한국어·영어·일본어 문안과 화면을 비교해줘. 휴대폰·폴더블·iPad 누락을 확인하고 개선안과 첫 세 장의 순서를 제안해줘. 콘솔에 저장하지 마.
+두 스토어의 전체 운영 상태를 읽기 전용으로 점검해줘. 출시 차단, 결제 문제, 품질 저하부터 정리하고 미확인 항목과 확인 방법을 알려줘.
 ```
 
 ```text
-$app-store-aso 최신 버전과 직전 안정 버전의 충돌, ANR, 사용자 리뷰, 유입과 전환을 비교해줘. 배포 중단을 검토할 근거와 데이터 한계를 알려줘.
+한국어·영어·일본어 문안과 화면을 비교해줘. 휴대폰·폴더블·iPad 누락을 확인하고 개선안과 첫 세 장의 순서를 제안해줘. 콘솔에 저장하지 마.
 ```
 
 ```text
-$app-store-aso 유료 상품과 구독, 무료 체험, 구매 복원, 해지·환불, 알림, 지급 보류와 정산 차이를 비식별 자료로 점검해줘. 필요한 내부 결재도 정리해줘.
+최신 버전과 직전 안정 버전의 충돌, ANR, 사용자 리뷰, 유입과 전환을 비교해줘. 배포 중단을 검토할 근거와 데이터 한계를 알려줘.
+```
+
+```text
+유료 상품과 구독, 무료 체험, 구매 복원, 해지·환불, 알림, 지급 보류와 정산 차이를 비식별 자료로 점검해줘. 필요한 내부 결재도 정리해줘.
 ```
 
 ## 점검 범위
@@ -132,5 +141,7 @@ PowerShell 5.1에서는 첫 줄의 리디렉션 대신 `npx --yes @devslab/app-s
 - 정상 종료 코드는 0입니다. 입력·명령 오류는 1이고 `--strict`에서는 미비 또는 미확인 항목이 있으면 2입니다.
 
 ## 개발과 라이선스
+
+릴리스 파일은 Python 3으로 저장소 루트에서 `python scripts/export_skill.py .`를 실행해 만듭니다. ZIP과 Markdown은 같은 스킬 원본에서 생성됩니다. 스킬과 npm CLI 실행에는 Python이 필요하지 않습니다.
 
 `npm test`로 테스트하고 `npm pack --dry-run`으로 배포 파일을 확인합니다. [MIT](LICENSE) 라이선스를 따릅니다. Google이나 Apple의 공식 제품이 아닙니다.

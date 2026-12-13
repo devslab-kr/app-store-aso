@@ -8,3 +8,7 @@ coverage/
 audit.json
 report.json
 *.log
+
+# Standalone release artifacts
+/app-store-aso.zip
+/app-store-aso.md
