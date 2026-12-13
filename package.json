@@ -1,6 +1,6 @@
 {
-  "name": "app-store-aso",
-  "version": "0.1.0",
+  "name": "@devslab/app-store-aso",
+  "version": "0.1.1",
   "description": "Cross-store Codex skill and offline checklist for Google Play and Apple App Store optimization, release readiness, monitoring and billing.",
   "type": "module",
   "bin": {

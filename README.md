@@ -6,10 +6,10 @@ A Codex skill and offline Node.js CLI for **Google Play Console and Apple App St
 
 ## 설치
 
-Node.js 20 이상과 npm을 사용합니다. GitHub 릴리스의 npm 패키지를 직접 설치할 수 있습니다.
+Node.js 20 이상과 npm을 사용합니다. 공식 패키지 이름은 `@devslab/app-store-aso`입니다. 아래 명령은 GitHub 릴리스에서 설치합니다.
 
 ```sh
-npx --yes https://github.com/devslab-kr/app-store-aso/releases/download/v0.1.0/app-store-aso-0.1.0.tgz install
+npx --yes https://github.com/devslab-kr/app-store-aso/releases/download/v0.1.1/devslab-app-store-aso-0.1.1.tgz install
 ```
 
 저장소에서 실행할 때는 다음 명령을 사용합니다. 외부 런타임 의존성이 없습니다.
